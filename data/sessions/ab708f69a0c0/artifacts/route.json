@@ -1,0 +1,67 @@
+{
+  "need_clarify": true,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "薪酬计算除了基本工资，是否还需要包含奖金、津贴、扣款等可变项目？",
+      "type": "single_select",
+      "options": [
+        {
+          "id": "o1",
+          "label": "仅基本工资",
+          "description": "只做固定基本工资的录入和计算"
+        },
+        {
+          "id": "o2",
+          "label": "基本工资+固定津贴",
+          "description": "基本工资加上固定的岗位津贴、餐补等"
+        },
+        {
+          "id": "o3",
+          "label": "完整结构（基本+津贴+奖金-扣款）",
+          "description": "包含多种收入项和扣款项，支持灵活配置"
+        }
+      ],
+      "allow_custom": true
+    },
+    {
+      "id": "q2",
+      "question": "是否需要维护员工信息和历史薪酬记录？",
+      "type": "single_select",
+      "options": [
+        {
+          "id": "o1",
+          "label": "需要员工信息管理和薪酬历史",
+          "description": "可管理员工姓名、部门、职级等，并查看每次薪酬变动"
+        },
+        {
+          "id": "o2",
+          "label": "仅单次计算记录，不长期保存",
+          "description": "每次独立计算，不需要员工档案和历史回溯"
+        }
+      ],
+      "allow_custom": false
+    },
+    {
+      "id": "q3",
+      "question": "是否需要生成和导出工资单或报表？",
+      "type": "single_select",
+      "options": [
+        {
+          "id": "o1",
+          "label": "需要生成并导出工资单（如PDF/Excel）",
+          "description": "每月生成个人工资单并可批量导出"
+        },
+        {
+          "id": "o2",
+          "label": "仅页面展示计算结果",
+          "description": "在系统内查看即可，无需导出文件"
+        }
+      ],
+      "allow_custom": false
+    }
+  ],
+  "complexity": "complex",
+  "summary": "管理员专用的薪酬管理系统，目前仅明确需要基本工资计算，但具体功能范围、薪酬结构和数据管理方式待确认。",
+  "plan": "待澄清需求后，规划模块：\n1. 员工信息管理（如需要）\n2. 薪酬结构配置\n3. 基本工资计算引擎\n4. 管理员后台界面\n5. 工资单生成与导出（如需要）\n6. 权限控制（仅管理员）"
+}

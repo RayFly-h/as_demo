@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>薪酬管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <header class="app-header">
+            <div class="header-brand">
+                <svg class="header-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="M12 9v6M9 12h6"/>
+                    <circle cx="12" cy="7" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                <h1>薪酬管理系统</h1>
+            </div>
+            <nav class="header-nav" id="navTabs">
+                <button class="nav-tab active" data-panel="employeePanel">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span>员工管理</span>
+                </button>
+                <button class="nav-tab" data-panel="salaryPanel">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2"/>
+                        <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M6 16h.01M10 16h.01M14 16h.01"/>
+                    </svg>
+                    <span>薪酬记录</span>
+                </button>
+                <button class="nav-tab" data-panel="queryPanel">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                        <path d="M11 8v6M8 11h6"/>
+                    </svg>
+                    <span>查询汇总</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="app-main">
+            <!-- 员工管理面板 -->
+            <section class="panel active" id="employeePanel">
+                <div class="panel-header">
+                    <h2>员工信息管理</h2>
+                    <div class="panel-actions">
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                            <input type="text" id="employeeSearch" placeholder="搜索姓名或部门...">
+                        </div>
+                        <button class="btn btn-primary" id="btnAddEmployee">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+                            新增员工
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="employeeTable">
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>部门</th>
+                                <th>职位</th>
+                                <th>入职日期</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="employeeEmpty">
+                    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <p>暂无员工数据</p>
+                </div>
+            </section>
+
+            <!-- 薪酬记录管理面板 -->
+            <section class="panel" id="salaryPanel">
+                <div class="panel-header">
+                    <h2>薪酬记录管理</h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-primary" id="btnAddSalary">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+                            录入薪酬
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="salaryTable">
+                        <thead>
+                            <tr>
+                                <th>员工姓名</th>
+                                <th>部门</th>
+                                <th>月份</th>
+                                <th>基本工资</th>
+                                <th>津贴</th>
+                                <th>扣款</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salaryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="salaryEmpty">
+                    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+                        <rect x="1" y="4" width="22" height="16" rx="2"/>
+                        <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M6 16h.01M10 16h.01M14 16h.01"/>
+                    </svg>
+                    <p>暂无薪酬记录</p>
+                </div>
+            </section>
+
+            <!-- 查询汇总面板 -->
+            <section class="panel" id="queryPanel">
+                <div class="panel-header">
+                    <h2>薪酬数据查询与汇总</h2>
+                </div>
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label>员工姓名</label>
+                        <input type="text" id="queryEmployeeName" placeholder="输入姓名搜索...">
+                    </div>
+                    <div class="filter-group">
+                        <label>部门筛选</label>
+                        <select id="queryDepartment">
+                            <option value="">全部部门</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>起始月份</label>
+                        <input type="month" id="queryMonthFrom">
+                    </div>
+                    <div class="filter-group">
+                        <label>截止月份</label>
+                        <input type="month" id="queryMonthTo">
+                    </div>
+                    <div class="filter-group filter-actions">
+                        <button class="btn btn-primary" id="btnSearch">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                            搜索
+                        </button>
+                        <button class="btn btn-outline" id="btnClearFilter">清除</button>
+                    </div>
+                </div>
+                <!-- 汇总区域 -->
+                <div class="summary-bar" id="summaryBar" style="display:none;">
+                    <div class="summary-card">
+                        <span class="summary-label">基本工资合计</span>
+                        <span class="summary-value" id="sumBasic">¥0.00</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-label">津贴合计</span>
+                        <span class="summary-value" id="sumAllowance">¥0.00</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-label">扣款合计</span>
+                        <span class="summary-value deduction" id="sumDeduction">¥0.00</span>
+                    </div>
+                    <div class="summary-card highlight">
+                        <span class="summary-label">净额合计</span>
+                        <span class="summary-value" id="sumNet">¥0.00</span>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="queryResultTable">
+                        <thead>
+                            <tr>
+                                <th>员工姓名</th>
+                                <th>部门</th>
+                                <th>月份</th>
+                                <th>基本工资</th>
+                                <th>津贴</th>
+                                <th>扣款</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queryResultBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="queryEmpty">
+                    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <p id="queryEmptyText">请设置筛选条件后点击搜索</p>
+                </div>
+                <div class="export-bar" id="exportBar" style="display:none;">
+                    <span class="result-count" id="resultCount"></span>
+                    <button class="btn btn-success" id="btnExport">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                        </svg>
+                        导出Excel
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 员工表单弹窗 -->
+    <div class="modal-overlay" id="employeeModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="employeeModalTitle">新增员工</h3>
+                <button class="modal-close" id="closeEmployeeModal">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="empName">姓名 <span class="required">*</span></label>
+                    <input type="text" id="empName" placeholder="请输入员工姓名">
+                    <span class="field-error" id="empNameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="empDepartment">部门 <span class="required">*</span></label>
+                    <input type="text" id="empDepartment" placeholder="请输入部门名称">
+                    <span class="field-error" id="empDeptError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="empPosition">职位</label>
+                    <input type="text" id="empPosition" placeholder="请输入职位（可选）">
+                </div>
+                <div class="form-group">
+                    <label for="empJoinDate">入职日期</label>
+                    <input type="date" id="empJoinDate">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelEmployeeBtn">取消</button>
+                <button class="btn btn-primary" id="saveEmployeeBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认弹窗 -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h3 id="confirmModalTitle">确认删除</h3>
+                <button class="modal-close" id="closeConfirmModal">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmModalMessage">确定要删除该员工吗？此操作不可撤销。</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelConfirmBtn">取消</button>
+                <button class="btn btn-danger" id="confirmActionBtn">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 薪酬记录表单弹窗 -->
+    <div class="modal-overlay" id="salaryModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="salaryModalTitle">录入薪酬</h3>
+                <button class="modal-close" id="closeSalaryModal">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="salaryEmployee">员工 <span class="required">*</span></label>
+                    <select id="salaryEmployee">
+                        <option value="">请选择员工</option>
+                    </select>
+                    <span class="field-error" id="salaryEmpError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="salaryMonth">月份 <span class="required">*</span></label>
+                    <input type="month" id="salaryMonth">
+                    <span class="field-error" id="salaryMonthError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="salaryBasic">基本工资 <span class="required">*</span></label>
+                    <input type="number" id="salaryBasic" placeholder="请输入基本工资金额" step="0.01" min="0">
+                    <span class="field-error" id="salaryBasicError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="salaryAllowance">津贴</label>
+                    <input type="number" id="salaryAllowance" placeholder="请输入津贴金额" step="0.01" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="salaryDeduction">扣款</label>
+                    <input type="number" id="salaryDeduction" placeholder="请输入扣款金额" step="0.01" min="0" value="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelSalaryBtn">取消</button>
+                <button class="btn btn-primary" id="saveSalaryBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast提示 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

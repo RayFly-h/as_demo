@@ -1,0 +1,26 @@
+[
+  {
+    "role": "user",
+    "agent": "",
+    "content": "一个待办清单，支持标记完成",
+    "at": 1784123558.310436
+  },
+  {
+    "role": "assistant",
+    "agent": "builder",
+    "content": "生成 1 个文件（index.html），共 25318 字符",
+    "at": 1784123603.810915
+  },
+  {
+    "role": "user",
+    "agent": "",
+    "content": "按钮改为绿色",
+    "at": 1784124710.005131
+  },
+  {
+    "role": "assistant",
+    "agent": "builder",
+    "content": "将添加按钮背景色从蓝色改为绿色",
+    "at": 1784124730.324385
+  }
+]

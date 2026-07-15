@@ -1,0 +1,32 @@
+{
+  "verdict": "needs_fix",
+  "issues": [
+    {
+      "severity": "high",
+      "location": "整个 HTML 文件",
+      "problem": "文件内容不完整，在 `id=\"salaryEmpty\"` 处截断，缺少 `queryPanel` 面板、`<script>` 标签以及所有交互逻辑，无法验证任何功能点。"
+    },
+    {
+      "severity": "high",
+      "location": "employeePanel、salaryPanel",
+      "problem": "未提供任何表单（如新增/编辑模态框）或确认对话框，无法满足“新增员工填写必填字段”“编辑员工”“删除时二次确认”等交互闭环需求。"
+    },
+    {
+      "severity": "high",
+      "location": "employeePanel → 提交校验、salaryPanel → 录入校验",
+      "problem": "没有绑定事件的脚本，无法实现“姓名或部门为空时提示”“基本工资为空时提示”“同一员工同月份重复记录提示”等数据验证。"
+    },
+    {
+      "severity": "high",
+      "location": "queryPanel",
+      "problem": "查询汇总面板的 HTML 结构完全缺失，无法验证按姓名、部门、时间范围筛选及部门汇总功能。"
+    },
+    {
+      "severity": "high",
+      "location": "导出功能",
+      "problem": "未找到导出按钮和导出 Excel 的逻辑，无法验证导出文件与界面数据一致、无数据时禁用或提示等要求。"
+    }
+  ],
+  "fix_brief": "补全 HTML 文件，添加查询汇总面板结构，并编写完整的 JavaScript 脚本（建议内联）实现以下功能：员工信息的增删改查（含表单验证与二次确认）；薪酬记录的录入、编辑与唯一性校验；按姓名、部门、时间范围筛选与部门汇总展示；使用 SheetJS 或 CSV 方案实现导出并处理空数据提示；将数据持久化到 localStorage 以确保跨会话可用。",
+  "notes": "当前交付物是一个严重不完整的静态 HTML 骨架，无法运行，不具备任何需求规格所描述的功能，必须重新提交或大幅补全后才能进入验收。"
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "agent": "coordinator",
+    "output": "route",
+    "input_from": "user",
+    "kind": "triage",
+    "gate": false,
+    "parallel_group": "",
+    "status": "done"
+  },
+  {
+    "agent": "planner",
+    "output": "brief",
+    "input_from": "user",
+    "kind": "run",
+    "gate": false,
+    "parallel_group": "discovery",
+    "status": "done"
+  },
+  {
+    "agent": "researcher",
+    "output": "report",
+    "input_from": "user",
+    "kind": "run",
+    "gate": false,
+    "parallel_group": "discovery",
+    "status": "done"
+  },
+  {
+    "agent": "architect",
+    "output": "blueprint",
+    "input_from": [
+      "brief",
+      "report"
+    ],
+    "kind": "run",
+    "gate": false,
+    "parallel_group": "",
+    "status": "done"
+  },
+  {
+    "agent": "builder",
+    "output": "code",
+    "input_from": "user",
+    "kind": "run",
+    "gate": false,
+    "parallel_group": "",
+    "status": "done"
+  },
+  {
+    "agent": "reviewer",
+    "output": "review",
+    "input_from": "user",
+    "kind": "run",
+    "gate": false,
+    "parallel_group": "",
+    "status": "done"
+  }
+]
